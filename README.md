@@ -43,7 +43,7 @@ jobs:
           reshim: false # [default: false] run `mise reshim -f`
           env: true # [default: true] export mise environment variables
           export_path: true # [default: true] add mise PATH entries to subsequent steps
-          github_token: ${{ secrets.GITHUB_TOKEN }} # [default: ${{ github.token }}] GitHub token for API authentication
+          github_token: ${{ secrets.GITHUB_TOKEN }} # [default: ${{ github.token }} on github.com, empty elsewhere] GitHub token for API authentication
       - run: shellcheck scripts/*.sh
   test:
     runs-on: ubuntu-latest
@@ -378,7 +378,9 @@ When installing tools hosted on GitHub (like `gh`, `node`, `bun`, etc.), mise ne
     # your other configuration
 ```
 
-**Note:** The action automatically uses `${{ github.token }}` as the default, so in most cases you don't need to explicitly provide it. However, if you encounter rate limit errors, make sure the token is being passed correctly.
+**Note:** On github.com, the action automatically uses `${{ github.token }}` as the default, so in most cases you don't need to explicitly provide it. However, if you encounter rate limit errors, make sure the token is being passed correctly.
+
+On other servers, such as GitHub Enterprise Server, `github.token` is a token for that server, and github.com refuses it. So the default there is no token, the same as `actions/setup-node` and the other `actions/setup-*` actions. To avoid the unauthenticated rate limit, pass a github.com token in `github_token`.
 
 ### GitHub token persistence (unreleased)
 
